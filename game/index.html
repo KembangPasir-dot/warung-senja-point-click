@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warung Senja — A point &amp; click tale at dusk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">☕</span> WARUNG SENJA <span class="sub">— a point &amp; click tale at dusk</span></div>
+    <div class="top-actions">
+      <button id="soundBtn" class="pill" title="Suara (M)">🔊 Suara</button>
+      <button id="hintBtn" class="pill hint" title="Petunjuk (H)">💡 Petunjuk <span class="key">H</span></button>
+      <button id="navStall" class="pill nav" data-scene="stall">Warung</button>
+      <button id="navStorage" class="pill nav" data-scene="storage">Gudang</button>
+      <button id="navGarden" class="pill nav" data-scene="garden">Taman</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <!-- ============ SCENE 1 : STALL ============ -->
+    <section class="scene active" id="scene-stall" aria-label="Warung kopi">
+      <svg class="scene-svg" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyStall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0b3b4d"/><stop offset=".45" stop-color="#14586b"/>
+            <stop offset=".72" stop-color="#c65a3c"/><stop offset="1" stop-color="#f2a35e"/>
+          </linearGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8a5a2e"/><stop offset="1" stop-color="#5d3a17"/>
+          </linearGradient>
+          <linearGradient id="woodDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6e4423"/><stop offset="1" stop-color="#42260e"/>
+          </linearGradient>
+          <radialGradient id="glowAmber" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffd97a" stop-opacity=".95"/>
+            <stop offset=".5" stop-color="#ff9d2e" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#ff9d2e" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glowMoon" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#fff6d8" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="clipKeeper"><rect x="1010" y="180" width="210" height="380" rx="14"/></clipPath>
+          <clipPath id="clipTraveler"><rect x="30" y="300" width="150" height="260" rx="14"/></clipPath>
+        </defs>
+
+        <!-- dusk sky -->
+        <rect width="1280" height="560" fill="url(#skyStall)"/>
+        <g fill="#ffe9a8">
+          <circle cx="90" cy="52" r="2.4"/><circle cx="210" cy="30" r="1.8"/><circle cx="330" cy="70" r="2.2"/>
+          <circle cx="470" cy="36" r="1.6"/><circle cx="620" cy="58" r="2.4"/><circle cx="760" cy="28" r="1.8"/>
+          <circle cx="900" cy="62" r="2.2"/><circle cx="1030" cy="34" r="1.7"/><circle cx="1160" cy="66" r="2.4"/>
+          <circle cx="150" cy="120" r="1.5"/><circle cx="540" cy="110" r="1.6"/><circle cx="980" cy="120" r="1.5"/>
+        </g>
+        <circle cx="1120" cy="90" r="72" fill="url(#glowMoon)"/>
+        <circle cx="1120" cy="90" r="34" fill="#ffefc0"/>
+        <circle cx="1108" cy="80" r="7" fill="#e8d49a"/><circle cx="1132" cy="100" r="5" fill="#e8d49a"/>
+
+        <!-- distant rooftops -->
+        <g fill="#17384a">
+          <path d="M0 210 L120 150 L240 210 Z"/><path d="M180 210 L330 130 L480 210 Z"/>
+          <path d="M420 210 L560 160 L700 210 Z"/><path d="M660 210 L820 140 L980 210 Z"/>
+          <rect x="0" y="205" width="1280" height="14"/>
+        </g>
+        <g fill="#ffd97a"><rect x="150" y="180" width="10" height="12"/><rect x="380" y="168" width="10" height="12"/><rect x="720" y="176" width="10" height="12"/></g>
+
+        <!-- stall roof + posts -->
+        <path d="M60 240 L1220 240 L1180 180 L100 180 Z" fill="#a03d2a"/>
+        <path d="M60 240 L1220 240 L1180 180 L100 180 Z" fill="none" stroke="#7c2c1e" stroke-width="3"/>
+        <g stroke="#8a5a2e" stroke-width="6"><line x1="100" y1="182" x2="100" y2="240"/><line x1="1180" y1="182" x2="1180" y2="240"/></g>
+        <g>
+          <rect x="96" y="180" width="1088" height="14" fill="#c65a3c"/>
+          <rect x="96" y="180" width="1088" height="4" fill="#e88a5a"/>
+        </g>
+        <!-- hanging lanterns -->
+        <g>
+          <line x1="300" y1="240" x2="300" y2="268" stroke="#3a2410" stroke-width="3"/>
+          <line x1="640" y1="240" x2="640" y2="268" stroke="#3a2410" stroke-width="3"/>
+          <line x1="980" y1="240" x2="980" y2="268" stroke="#3a2410" stroke-width="3"/>
+          <circle cx="300" cy="300" r="46" fill="url(#glowAmber)"/>
+          <circle cx="640" cy="300" r="46" fill="url(#glowAmber)"/>
+          <circle cx="980" cy="300" r="46" fill="url(#glowAmber)"/>
+          <g><rect x="284" y="272" width="32" height="44" rx="8" fill="#ff9d2e" stroke="#7c4a12" stroke-width="2"/>
+          <rect x="290" y="280" width="20" height="28" rx="4" fill="#ffe9a8"/></g>
+          <g><rect x="624" y="272" width="32" height="44" rx="8" fill="#ff9d2e" stroke="#7c4a12" stroke-width="2"/>
+          <rect x="630" y="280" width="20" height="28" rx="4" fill="#ffe9a8"/></g>
+          <g><rect x="964" y="272" width="32" height="44" rx="8" fill="#ff9d2e" stroke="#7c4a12" stroke-width="2"/>
+          <rect x="970" y="280" width="20" height="28" rx="4" fill="#ffe9a8"/></g>
+        </g>
+
+        <!-- back wall + window -->
+        <rect x="60" y="240" width="1160" height="180" fill="#4a2f18"/>
+        <rect x="60" y="240" width="1160" height="10" fill="#6e4423"/>
+        <g><rect x="90" y="262" width="150" height="120" rx="6" fill="#0b3b4d" stroke="#8a5a2e" stroke-width="6"/>
+        <rect x="98" y="270" width="134" height="104" fill="url(#skyStall)"/>
+        <circle cx="200" cy="300" r="14" fill="#ffefc0"/><line x1="165" y1="270" x2="165" y2="374" stroke="#8a5a2e" stroke-width="4"/>
+        <line x1="98" y1="322" x2="232" y2="322" stroke="#8a5a2e" stroke-width="4"/></g>
+
+        <!-- shelves of colourful jars -->
+        <g>
+          <rect x="280" y="300" width="420" height="10" fill="#8a5a2e"/><rect x="280" y="392" width="420" height="10" fill="#8a5a2e"/>
+          <g stroke="#5d3a17" stroke-width="2">
+            <rect x="292" y="252" width="34" height="48" rx="6" fill="#c0392b"/><rect x="336" y="252" width="34" height="48" rx="6" fill="#27ae60"/>
+            <rect x="380" y="252" width="34" height="48" rx="6" fill="#f1c40f"/><rect x="424" y="252" width="34" height="48" rx="6" fill="#8e44ad"/>
+            <rect x="468" y="252" width="34" height="48" rx="6" fill="#e67e22"/><rect x="512" y="252" width="34" height="48" rx="6" fill="#16a085"/>
+            <rect x="556" y="252" width="34" height="48" rx="6" fill="#d35400"/><rect x="600" y="252" width="34" height="48" rx="6" fill="#c0392b"/>
+            <rect x="292" y="344" width="34" height="48" rx="6" fill="#f1c40f"/><rect x="336" y="344" width="34" height="48" rx="6" fill="#8e44ad"/>
+            <rect x="380" y="344" width="34" height="48" rx="6" fill="#27ae60"/><rect x="424" y="344" width="34" height="48" rx="6" fill="#c0392b"/>
+            <rect x="468" y="344" width="34" height="48" rx="6" fill="#16a085"/><rect x="512" y="344" width="34" height="48" rx="6" fill="#e67e22"/>
+            <rect x="556" y="344" width="34" height="48" rx="6" fill="#f1c40f"/><rect x="600" y="344" width="34" height="48" rx="6" fill="#d35400"/>
+          </g>
+          <g fill="#5d3a17"><rect x="292" y="244" width="34" height="8" rx="3"/><rect x="336" y="244" width="34" height="8" rx="3"/>
+          <rect x="380" y="244" width="34" height="8" rx="3"/><rect x="424" y="244" width="34" height="8" rx="3"/>
+          <rect x="468" y="244" width="34" height="8" rx="3"/><rect x="512" y="244" width="34" height="8" rx="3"/>
+          <rect x="556" y="244" width="34" height="8" rx="3"/><rect x="600" y="244" width="34" height="8" rx="3"/></g>
+        </g>
+
+        <!-- radio on shelf -->
+        <g>
+          <rect x="740" y="330" width="120" height="62" rx="10" fill="#7a2e1d" stroke="#4a1c10" stroke-width="3"/>
+          <circle cx="772" cy="361" r="18" fill="#f2d8a0" stroke="#4a1c10" stroke-width="2"/>
+          <circle cx="772" cy="361" r="3" fill="#7a2e1d"/>
+          <rect x="806" y="344" width="40" height="8" rx="3" fill="#ffe9a8"/>
+          <rect x="806" y="358" width="40" height="8" rx="3" fill="#ffe9a8"/>
+          <line x1="850" y1="330" x2="880" y2="292" stroke="#ddd" stroke-width="3"/>
+          <circle cx="882" cy="290" r="4" fill="#ff9d2e"/>
+        </g>
+
+        <!-- menu board -->
+        <g>
+          <rect x="880" y="256" width="120" height="120" rx="8" fill="#2e1c0d" stroke="#8a5a2e" stroke-width="4"/>
+          <text x="940" y="288" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#ffd97a">MENU</text>
+          <text x="940" y="316" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#f2d8a0">Kopi Senja ★</text>
+          <text x="940" y="340" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#f2d8a0">Kopi Tubruk</text>
+          <text x="940" y="364" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#f2d8a0">Teh Melati</text>
+        </g>
+
+        <!-- the keeper, behind the counter -->
+        <image href="assets/keeper.jpg" x="1010" y="180" width="210" height="380" clip-path="url(#clipKeeper)" preserveAspectRatio="xMidYMid slice"/>
+
+        <!-- counter -->
+        <rect x="40" y="420" width="1200" height="140" fill="url(#wood)"/>
+        <rect x="40" y="420" width="1200" height="12" fill="#a06a35"/>
+        <g stroke="#4a2f18" stroke-width="2" opacity=".7">
+          <line x1="40" y1="452" x2="1240" y2="452"/><line x1="40" y1="486" x2="1240" y2="486"/><line x1="40" y1="520" x2="1240" y2="520"/>
+        </g>
+        <!-- counter drawer -->
+        <g><rect x="1120" y="446" width="90" height="60" rx="6" fill="#6e4423" stroke="#3a2410" stroke-width="2"/>
+        <circle cx="1165" cy="476" r="6" fill="#ffd97a"/></g>
+
+        <!-- stove + kettle -->
+        <g transform="translate(150,0)">
+          <rect x="120" y="392" width="130" height="28" rx="6" fill="#333" stroke="#111" stroke-width="2"/>
+          <circle cx="150" cy="392" r="10" fill="#ff9d2e"/><circle cx="220" cy="392" r="10" fill="#ff9d2e"/>
+          <path d="M150 392 L150 340 Q150 322 168 322 L200 322 Q218 322 218 340 L218 392 Z" fill="#c9a227" stroke="#7c6210" stroke-width="2"/>
+          <path d="M218 340 Q252 348 244 380" fill="none" stroke="#c9a227" stroke-width="8" stroke-linecap="round"/>
+          <path d="M150 340 Q132 350 140 372" fill="none" stroke="#c9a227" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="184" cy="318" r="5" fill="#7c6210"/>
+          <g class="steam" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round">
+            <path d="M168 306 q6 -12 0 -22 q-6 -10 0 -20"/><path d="M196 306 q6 -12 0 -22 q-6 -10 0 -20"/>
+          </g>
+        </g>
+
+        <!-- grinder -->
+        <g transform="translate(110,0)">
+          <rect x="330" y="380" width="46" height="40" rx="6" fill="#5d3a17" stroke="#3a2410" stroke-width="2"/>
+          <rect x="338" y="360" width="30" height="22" rx="4" fill="#8a5a2e" stroke="#3a2410" stroke-width="2"/>
+          <line x1="353" y1="360" x2="390" y2="338" stroke="#3a2410" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="392" cy="336" r="6" fill="#c9a227"/>
+          <rect x="322" y="418" width="62" height="8" fill="#3a2410"/>
+        </g>
+
+        <!-- brew pot + cups on counter -->
+        <g transform="translate(90,0)">
+          <path d="M470 388 h70 l-8 34 h-54 Z" fill="#b8452a" stroke="#7c2c1e" stroke-width="2"/>
+          <rect x="492" y="376" width="26" height="12" rx="4" fill="#7c2c1e"/>
+          <rect x="452" y="396" width="22" height="24" rx="4" fill="#f2d8a0" stroke="#8a5a2e" stroke-width="2"/>
+          <rect x="560" y="396" width="22" height="24" rx="4" fill="#16a085" stroke="#0b3b4d" stroke-width="2"/>
+          <ellipse cx="505" cy="424" rx="60" ry="6" fill="#000" opacity=".25"/>
+        </g>
+
+        <!-- bean sacks + sleeping cat -->
+        <g>
+          <path d="M1040 420 q-8 -46 14 -52 q30 -8 44 8 q16 18 6 44 Z" fill="#c9a86a" stroke="#8a6d3b" stroke-width="2"/>
+          <path d="M1052 396 q14 -8 26 0" stroke="#8a6d3b" stroke-width="2" fill="none"/>
+          <ellipse cx="1078" cy="424" rx="46" ry="10" fill="#000" opacity=".25"/>
+          <g id="catShape">
+            <ellipse cx="1150" cy="408" rx="46" ry="18" fill="#e07840"/>
+            <circle cx="1116" cy="398" r="14" fill="#e07840"/>
+            <path d="M1106 388 l4 -10 8 8 Z" fill="#e07840"/><path d="M1122 388 l4 -10 8 8 Z" fill="#e07840"/>
+            <path d="M1192 402 q14 -8 6 -20" stroke="#e07840" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M1108 400 q4 3 8 0" stroke="#7c3a12" stroke-width="2" fill="none"/>
+            <text x="1146" y="384" font-size="16" fill="#ffd97a">z z</text>
+          </g>
+        </g>
+
+        <!-- the traveler, seated in front of the counter -->
+        <image href="assets/traveler.jpg" x="30" y="300" width="150" height="260" clip-path="url(#clipTraveler)" preserveAspectRatio="xMidYMid slice"/>
+
+        <!-- string lights -->
+        <g stroke="#ffd97a" stroke-width="2" fill="#ff9d2e">
+          <path d="M60 250 Q340 300 640 252 Q940 300 1220 250" fill="none" stroke="#3a2410" stroke-width="2"/>
+          <circle cx="220" cy="272" r="5"/><circle cx="420" cy="280" r="5"/><circle cx="640" cy="272" r="5"/>
+          <circle cx="860" cy="280" r="5"/><circle cx="1060" cy="272" r="5"/>
+        </g>
+      </svg>
+    </section>
+
+    <!-- ============ SCENE 2 : STORAGE ============ -->
+    <section class="scene" id="scene-storage" aria-label="Gudang belakang">
+      <svg class="scene-svg" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="wallStore" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a2410"/><stop offset="1" stop-color="#241608"/>
+          </linearGradient>
+          <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffd97a" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#ffd97a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1280" height="560" fill="url(#wallStore)"/>
+        <rect width="1280" height="560" fill="#000" opacity=".15"/>
+        <circle cx="640" cy="120" r="220" fill="url(#lampGlow)"/>
+        <!-- hanging lamp -->
+        <g><line x1="640" y1="0" x2="640" y2="70" stroke="#111" stroke-width="4"/>
+        <rect x="612" y="70" width="56" height="46" rx="10" fill="#ff9d2e" stroke="#7c4a12" stroke-width="3"/>
+        <rect x="622" y="80" width="36" height="26" rx="5" fill="#ffe9a8"/></g>
+        <!-- wooden beams -->
+        <g fill="#1c1006"><rect x="0" y="0" width="1280" height="26"/><rect x="300" y="0" width="18" height="560" opacity=".6"/><rect x="940" y="0" width="18" height="560" opacity=".6"/></g>
+        <!-- shelves -->
+        <g>
+          <rect x="80" y="180" width="380" height="12" fill="#6e4423"/><rect x="80" y="330" width="380" height="12" fill="#6e4423"/>
+          <g stroke="#5d3a17" stroke-width="2">
+            <rect x="96" y="128" width="40" height="52" rx="6" fill="#c0392b"/><rect x="146" y="128" width="40" height="52" rx="6" fill="#27ae60"/>
+            <rect x="196" y="128" width="40" height="52" rx="6" fill="#f1c40f"/><rect x="246" y="128" width="40" height="52" rx="6" fill="#8e44ad"/>
+            <rect x="296" y="128" width="40" height="52" rx="6" fill="#e67e22"/><rect x="346" y="128" width="40" height="52" rx="6" fill="#16a085"/>
+            <rect x="96" y="278" width="40" height="52" rx="6" fill="#16a085"/><rect x="146" y="278" width="40" height="52" rx="6" fill="#e67e22"/>
+            <rect x="196" y="278" width="40" height="52" rx="6" fill="#c0392b"/><rect x="246" y="278" width="40" height="52" rx="6" fill="#f1c40f"/>
+            <rect x="296" y="278" width="40" height="52" rx="6" fill="#27ae60"/><rect x="346" y="278" width="40" height="52" rx="6" fill="#8e44ad"/>
+          </g>
+          <!-- the special blend jar, glowing -->
+          <g id="blendJar">
+            <circle cx="540" cy="300" r="52" fill="url(#lampGlow)"/>
+            <rect x="512" y="252" width="56" height="72" rx="10" fill="#7a1f2e" stroke="#ffd97a" stroke-width="3"/>
+            <rect x="520" y="266" width="40" height="34" rx="4" fill="#ffe9a8"/>
+            <text x="540" y="292" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#7a1f2e">SENJA</text>
+            <rect x="518" y="244" width="44" height="10" rx="4" fill="#c9a227"/>
+          </g>
+          <rect x="470" y="330" width="180" height="12" fill="#6e4423"/>
+        </g>
+        <!-- bean sacks -->
+        <g>
+          <path d="M120 560 L120 470 Q120 440 160 440 L230 440 Q270 440 270 470 L270 560 Z" fill="#c9a86a" stroke="#8a6d3b" stroke-width="3"/>
+          <path d="M150 452 q30 -12 60 0" stroke="#8a6d3b" stroke-width="3" fill="none"/>
+          <text x="195" y="510" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#5d3a17">ARABIKA</text>
+          <path d="M300 560 L300 480 Q300 452 336 452 L400 452 Q436 452 436 480 L436 560 Z" fill="#b8935a" stroke="#8a6d3b" stroke-width="3"/>
+          <text x="368" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#5d3a17">ROBUSTA</text>
+          <path d="M470 560 L470 490 Q470 464 502 464 L560 464 Q592 464 592 490 L592 560 Z" fill="#c9a86a" stroke="#8a6d3b" stroke-width="3"/>
+          <text x="531" y="530" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#5d3a17">LIBERIKA</text>
+          <g fill="#3a2410"><circle cx="180" cy="452" r="4"/><circle cx="210" cy="446" r="4"/><circle cx="160" cy="458" r="4"/>
+          <circle cx="350" cy="464" r="4"/><circle cx="380" cy="458" r="4"/></g>
+        </g>
+        <!-- locked drawer cabinet -->
+        <g id="drawerCabinet">
+          <rect x="760" y="300" width="240" height="180" rx="8" fill="#6e4423" stroke="#3a2410" stroke-width="4"/>
+          <rect x="776" y="316" width="208" height="66" rx="6" fill="#8a5a2e" stroke="#3a2410" stroke-width="2"/>
+          <rect x="776" y="398" width="208" height="66" rx="6" fill="#8a5a2e" stroke="#3a2410" stroke-width="2"/>
+          <circle cx="880" cy="349" r="9" fill="#c9a227" stroke="#3a2410" stroke-width="2"/>
+          <circle cx="880" cy="431" r="9" fill="#c9a227" stroke="#3a2410" stroke-width="2"/>
+          <g id="drawerLock"><rect x="866" y="336" width="28" height="26" rx="5" fill="#d8b13c" stroke="#7c6210" stroke-width="2"/>
+          <circle cx="880" cy="347" r="4" fill="#7c6210"/><rect x="877" y="347" width="6" height="10" fill="#7c6210"/></g>
+          <text x="880" y="300" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#ffd97a">Laci Tua</text>
+        </g>
+        <!-- key hook -->
+        <g id="keyHook">
+          <line x1="1060" y1="180" x2="1060" y2="210" stroke="#c9a227" stroke-width="4"/>
+          <circle cx="1060" cy="216" r="8" fill="none" stroke="#c9a227" stroke-width="4"/>
+          <text x="1060" y="262" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#c9a86a">gantungan kunci</text>
+        </g>
+        <!-- broom, cobweb, lantern -->
+        <g>
+          <line x1="1150" y1="180" x2="1120" y2="420" stroke="#8a5a2e" stroke-width="7" stroke-linecap="round"/>
+          <path d="M1120 420 l-22 44 q22 12 44 0 Z" fill="#d8b13c" stroke="#8a6d3b" stroke-width="2"/>
+          <g stroke="#ddd" stroke-width="1.5" opacity=".5">
+            <path d="M60 60 L140 60 L60 140 M60 60 L120 120 M140 60 L90 130" fill="none"/>
+          </g>
+          <line x1="1220" y1="60" x2="1220" y2="92" stroke="#3a2410" stroke-width="3"/>
+          <rect x="1204" y="92" width="32" height="44" rx="8" fill="#ff9d2e" stroke="#7c4a12" stroke-width="2"/>
+          <rect x="1210" y="100" width="20" height="28" rx="4" fill="#ffe9a8"/>
+        </g>
+        <ellipse cx="640" cy="545" rx="620" ry="18" fill="#000" opacity=".35"/>
+      </svg>
+    </section>
+
+    <!-- ============ SCENE 3 : GARDEN ============ -->
+    <section class="scene" id="scene-garden" aria-label="Taman lampion">
+      <svg class="scene-svg" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyGarden" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#082a3a"/><stop offset=".55" stop-color="#14586b"/>
+            <stop offset=".8" stop-color="#c65a3c"/><stop offset="1" stop-color="#f2a35e"/>
+          </linearGradient>
+          <radialGradient id="glowFire" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1280" height="560" fill="url(#skyGarden)"/>
+        <g fill="#ffe9a8"><circle cx="120" cy="48" r="2.2"/><circle cx="300" cy="80" r="1.8"/><circle cx="520" cy="40" r="2.4"/>
+        <circle cx="700" cy="70" r="1.8"/><circle cx="880" cy="44" r="2.2"/><circle cx="1080" cy="76" r="1.8"/><circle cx="1220" cy="40" r="2.2"/></g>
+        <circle cx="180" cy="86" r="30" fill="#ffefc0"/><circle cx="170" cy="78" r="6" fill="#e8d49a"/>
+        <!-- trees -->
+        <g fill="#0d2f22">
+          <path d="M0 380 Q60 240 120 380 Z"/><path d="M60 380 Q140 200 220 380 Z"/>
+          <path d="M1060 380 Q1140 220 1220 380 Z"/><path d="M1160 380 Q1220 260 1280 380 Z"/>
+          <rect x="0" y="370" width="1280" height="16"/>
+        </g>
+        <!-- ground -->
+        <rect x="0" y="380" width="1280" height="180" fill="#1d4a2a"/>
+        <rect x="0" y="380" width="1280" height="10" fill="#2f6b3a"/>
+        <g fill="#2f6b3a"><ellipse cx="200" cy="440" rx="70" ry="14"/><ellipse cx="600" cy="480" rx="90" ry="16"/>
+        <ellipse cx="1000" cy="440" rx="80" ry="14"/><ellipse cx="420" cy="520" rx="100" ry="16"/></g>
+        <!-- stone path -->
+        <g fill="#8a8578" stroke="#5d594e" stroke-width="2">
+          <ellipse cx="640" cy="420" rx="46" ry="14"/><ellipse cx="640" cy="460" rx="52" ry="15"/>
+          <ellipse cx="640" cy="502" rx="58" ry="16"/><ellipse cx="640" cy="544" rx="64" ry="16"/>
+        </g>
+        <!-- stone well -->
+        <g>
+          <ellipse cx="1050" cy="470" rx="90" ry="26" fill="#6e6a5e" stroke="#4a463c" stroke-width="3"/>
+          <rect x="968" y="380" width="164" height="80" rx="8" fill="#8a8578" stroke="#4a463c" stroke-width="3"/>
+          <ellipse cx="1050" cy="392" rx="72" ry="14" fill="#0b3b4d"/>
+          <line x1="980" y1="380" x2="980" y2="300" stroke="#5d3a17" stroke-width="7"/>
+          <line x1="1120" y1="380" x2="1120" y2="300" stroke="#5d3a17" stroke-width="7"/>
+          <path d="M968 306 L1132 306 L1100 272 L1000 272 Z" fill="#a03d2a" stroke="#7c2c1e" stroke-width="2"/>
+          <line x1="1050" y1="300" x2="1050" y2="392" stroke="#c9a86a" stroke-width="3"/>
+        </g>
+        <!-- flowers -->
+        <g>
+          <circle cx="300" cy="470" r="7" fill="#e84393"/><circle cx="330" cy="490" r="7" fill="#f1c40f"/>
+          <circle cx="280" cy="500" r="7" fill="#8e44ad"/><circle cx="900" cy="500" r="7" fill="#e84393"/>
+          <circle cx="940" cy="470" r="7" fill="#f1c40f"/><circle cx="760" cy="520" r="7" fill="#e67e22"/>
+        </g>
+        <!-- three lantern posts -->
+        <g id="lanterns">
+          <g class="garden-lantern" data-lantern="1">
+            <line x1="300" y1="380" x2="300" y2="250" stroke="#3a2410" stroke-width="8"/>
+            <circle class="lamp-glow" cx="300" cy="222" r="0" fill="url(#glowFire)"/>
+            <rect x="282" y="196" width="36" height="52" rx="9" fill="#7c6a4a" stroke="#3a2410" stroke-width="2"/>
+            <rect class="lamp-core" x="289" y="206" width="22" height="32" rx="4" fill="#3a3126"/>
+          </g>
+          <g class="garden-lantern" data-lantern="2">
+            <line x1="640" y1="380" x2="640" y2="230" stroke="#3a2410" stroke-width="8"/>
+            <circle class="lamp-glow" cx="640" cy="202" r="0" fill="url(#glowFire)"/>
+            <rect x="622" y="176" width="36" height="52" rx="9" fill="#7c6a4a" stroke="#3a2410" stroke-width="2"/>
+            <rect class="lamp-core" x="629" y="186" width="22" height="32" rx="4" fill="#3a3126"/>
+          </g>
+          <g class="garden-lantern" data-lantern="3">
+            <line x1="980" y1="380" x2="980" y2="250" stroke="#3a2410" stroke-width="8"/>
+            <circle class="lamp-glow" cx="980" cy="222" r="0" fill="url(#glowFire)"/>
+            <rect x="962" y="196" width="36" height="52" rx="9" fill="#7c6a4a" stroke="#3a2410" stroke-width="2"/>
+            <rect class="lamp-core" x="969" y="206" width="22" height="32" rx="4" fill="#3a3126"/>
+          </g>
+        </g>
+        <!-- fireflies -->
+        <g class="fireflies" fill="#d8f79a">
+          <circle class="fly" cx="220" cy="330" r="4"/><circle class="fly" cx="420" cy="300" r="3.5"/>
+          <circle class="fly" cx="760" cy="320" r="4"/><circle class="fly" cx="880" cy="290" r="3.5"/>
+          <circle cx="520" cy="350" r="3" class="fly"/><circle cx="1120" cy="330" r="4" class="fly"/>
+        </g>
+        <ellipse cx="640" cy="545" rx="620" ry="16" fill="#000" opacity=".3"/>
+      </svg>
+    </section>
+
+    <!-- ending overlay -->
+    <div id="ending" class="hidden" role="dialog" aria-label="Akhir cerita">
+      <div class="ending-card">
+        <div class="ending-sun">☀️</div>
+        <h1>Terima kasih</h1>
+        <p class="ending-text">Fajar merekah di atas Warung Senja. Pengembara itu pergi dengan perut hangat dan cerita yang akhirnya terucap — dan warung kecil ini akan selalu menyala untuk siapa pun yang datang di senja hari.</p>
+        <p class="ending-quote">“Kopi yang baik tidak menghangatkan malam. Ia menghangatkan orang yang meminumnya.”</p>
+        <div class="stats">
+          <div><span class="stat-num" id="statTime">0:00</span><span class="stat-lab">waktu</span></div>
+          <div><span class="stat-num" id="statClicks">0</span><span class="stat-lab">klik</span></div>
+          <div><span class="stat-num" id="statHints">0</span><span class="stat-lab">petunjuk</span></div>
+          <div><span class="stat-num" id="statLanterns">3/3</span><span class="stat-lab">lampion</span></div>
+        </div>
+        <button id="replayBtn" class="pill big">▶ Main lagi</button>
+      </div>
+    </div>
+
+    <!-- intro overlay -->
+    <div id="intro" role="dialog" aria-label="Pembuka">
+      <div class="intro-card">
+        <h1>☕ WARUNG SENJA</h1>
+        <p class="intro-sub">A point &amp; click tale at dusk</p>
+        <p class="intro-text">Senja turun di warung kopi kecilmu. Seorang pengembara misterius duduk di bangku kayu, menggigil kedinginan. Ia meminta segelas kopi yang bisa menghangatkan malam.</p>
+        <p class="intro-how">Klik benda-benda yang bersinar untuk memeriksa &amp; menggunakannya. Pilih barang di tas, lalu klik tempat tujuannya. Tekan <b>H</b> untuk petunjuk.</p>
+        <button id="startBtn" class="pill big">Mulai berjualan ☕</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="bottombar">
+    <div id="dialogue">
+      <div id="speaker">Pengembara</div>
+      <div id="line">Malam ini dingin. Aku cari kopi yang bisa menghangatkan malam.</div>
+      <div id="choices"></div>
+      <button id="nextBtn" class="pill">Lanjut ▸</button>
+    </div>
+    <div id="inventory" aria-label="Tas">
+      <div class="inv-label">TAS</div>
+      <div id="invSlots"></div>
+      <div id="selectedInfo">Klik barang, lalu klik tempat tujuannya.</div>
+    </div>
+  </footer>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
