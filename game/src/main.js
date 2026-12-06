@@ -1,6 +1,6 @@
 // Warung Senja — main: wiring, puzzle chain, dialogue flow, hints, ending, debug hooks.
 import { freshState, ITEMS, nextGoal, elapsedSeconds, formatTime } from './state.js';
-import { renderHotspots } from './scenes.js';
+import { renderHotspots, hotspotById } from './scenes.js';
 import { renderInventory, addItem, removeItem, hasItem } from './inventory.js';
 import { DIALOGUE, EXAMINE } from './dialogue.js';
 import * as Snd from './audio.js';
@@ -27,7 +27,8 @@ function showLine(speaker, text) {
   els.speaker.textContent = speaker;
   els.line.textContent = text;
   els.choices.innerHTML = '';
-  els.nextBtn.style.display = queue.length ? '' : 'none';
+  // Keep "Lanjut" while more lines remain OR a callback waits on the final advance.
+  els.nextBtn.style.display = (queue.length || onQueueEnd) ? '' : 'none';
 }
 
 function playDialogue(lines, done) {
@@ -343,6 +344,9 @@ function showEnding() {
   state.endedAt = Date.now();
   Snd.stopCrickets();
   Snd.chime();
+  queue = [];
+  onQueueEnd = null;
+  showLine('Warung Senja', 'Fajar merekah — terima kasih sudah bermain.');
   els.statTime.textContent = formatTime(elapsedSeconds(state));
   els.statClicks.textContent = String(state.clicks);
   els.statHints.textContent = String(state.hintsUsed);
@@ -419,6 +423,16 @@ function boot() {
   for (const sceneId of Object.keys(els.svgs)) {
     renderHotspots(sceneId, els.svgs[sceneId], onHotspot);
   }
+  // The painted portraits are clickable too: the traveler is a hotspot,
+  // the keeper answers with a line of his own.
+  const travelerImg = $('travelerImg');
+  if (travelerImg) travelerImg.addEventListener('click', () => onHotspot(hotspotById('stall', 'traveler')));
+  const keeperImg = $('keeperImg');
+  if (keeperImg) keeperImg.addEventListener('click', () => {
+    if (!state.started || state.ended) return;
+    state.clicks++;
+    say('Penjaga Warung', 'Penjaga warung itu tersenyum sambil mengelap kendi. “Kopi Senja, ya? Sebentar.”');
+  });
   renderInventory(state, els.invSlots, selectItem);
   els.startBtn.addEventListener('click', startGame);
   els.replayBtn.addEventListener('click', resetGame);

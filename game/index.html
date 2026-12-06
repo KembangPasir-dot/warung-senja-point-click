@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warung Senja — A point &amp; click tale at dusk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c65a3c'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -46,18 +47,19 @@
           <clipPath id="clipKeeper"><rect x="1010" y="180" width="210" height="380" rx="14"/></clipPath>
           <clipPath id="clipTraveler"><rect x="30" y="300" width="150" height="260" rx="14"/></clipPath>
         </defs>
+        <g class="scene-art" transform="translate(0,20) scale(1,0.85)">
 
         <!-- dusk sky -->
         <rect width="1280" height="560" fill="url(#skyStall)"/>
         <g fill="#ffe9a8">
-          <circle cx="90" cy="52" r="2.4"/><circle cx="210" cy="30" r="1.8"/><circle cx="330" cy="70" r="2.2"/>
-          <circle cx="470" cy="36" r="1.6"/><circle cx="620" cy="58" r="2.4"/><circle cx="760" cy="28" r="1.8"/>
-          <circle cx="900" cy="62" r="2.2"/><circle cx="1030" cy="34" r="1.7"/><circle cx="1160" cy="66" r="2.4"/>
+          <circle cx="90" cy="150" r="2.4"/><circle cx="210" cy="135" r="1.8"/><circle cx="330" cy="168" r="2.2"/>
+          <circle cx="470" cy="138" r="1.6"/><circle cx="620" cy="155" r="2.4"/><circle cx="760" cy="133" r="1.8"/>
+          <circle cx="900" cy="160" r="2.2"/><circle cx="1030" cy="136" r="1.7"/><circle cx="1160" cy="164" r="2.4"/>
           <circle cx="150" cy="120" r="1.5"/><circle cx="540" cy="110" r="1.6"/><circle cx="980" cy="120" r="1.5"/>
         </g>
-        <circle cx="1120" cy="90" r="72" fill="url(#glowMoon)"/>
-        <circle cx="1120" cy="90" r="34" fill="#ffefc0"/>
-        <circle cx="1108" cy="80" r="7" fill="#e8d49a"/><circle cx="1132" cy="100" r="5" fill="#e8d49a"/>
+        <circle cx="1120" cy="150" r="72" fill="url(#glowMoon)"/>
+        <circle cx="1120" cy="150" r="34" fill="#ffefc0"/>
+        <circle cx="1108" cy="140" r="7" fill="#e8d49a"/><circle cx="1132" cy="160" r="5" fill="#e8d49a"/>
 
         <!-- distant rooftops -->
         <g fill="#17384a">
@@ -139,7 +141,7 @@
         </g>
 
         <!-- the keeper, behind the counter -->
-        <image href="assets/keeper.jpg" x="1010" y="180" width="210" height="380" clip-path="url(#clipKeeper)" preserveAspectRatio="xMidYMid slice"/>
+        <image id="keeperImg" href="assets/keeper.jpg" x="1010" y="180" width="210" height="380" clip-path="url(#clipKeeper)" preserveAspectRatio="xMidYMid slice"/>
 
         <!-- counter -->
         <rect x="40" y="420" width="1200" height="140" fill="url(#wood)"/>
@@ -198,7 +200,7 @@
         </g>
 
         <!-- the traveler, seated in front of the counter -->
-        <image href="assets/traveler.jpg" x="30" y="300" width="150" height="260" clip-path="url(#clipTraveler)" preserveAspectRatio="xMidYMid slice"/>
+        <image id="travelerImg" href="assets/traveler.jpg" x="30" y="300" width="150" height="260" clip-path="url(#clipTraveler)" preserveAspectRatio="xMidYMid slice"/>
 
         <!-- string lights -->
         <g stroke="#ffd97a" stroke-width="2" fill="#ff9d2e">
@@ -206,6 +208,7 @@
           <circle cx="220" cy="272" r="5"/><circle cx="420" cy="280" r="5"/><circle cx="640" cy="272" r="5"/>
           <circle cx="860" cy="280" r="5"/><circle cx="1060" cy="272" r="5"/>
         </g>
+        </g><!-- /scene-art -->
       </svg>
     </section>
 
@@ -221,6 +224,7 @@
             <stop offset="1" stop-color="#ffd97a" stop-opacity="0"/>
           </radialGradient>
         </defs>
+        <g class="scene-art" transform="translate(0,20) scale(1,0.85)">
         <rect width="1280" height="560" fill="url(#wallStore)"/>
         <rect width="1280" height="560" fill="#000" opacity=".15"/>
         <circle cx="640" cy="120" r="220" fill="url(#lampGlow)"/>
@@ -292,6 +296,7 @@
           <rect x="1210" y="100" width="20" height="28" rx="4" fill="#ffe9a8"/>
         </g>
         <ellipse cx="640" cy="545" rx="620" ry="18" fill="#000" opacity=".35"/>
+        </g><!-- /scene-art -->
       </svg>
     </section>
 
@@ -308,10 +313,11 @@
             <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
           </radialGradient>
         </defs>
+        <g class="scene-art" transform="translate(0,20) scale(1,0.85)">
         <rect width="1280" height="560" fill="url(#skyGarden)"/>
-        <g fill="#ffe9a8"><circle cx="120" cy="48" r="2.2"/><circle cx="300" cy="80" r="1.8"/><circle cx="520" cy="40" r="2.4"/>
-        <circle cx="700" cy="70" r="1.8"/><circle cx="880" cy="44" r="2.2"/><circle cx="1080" cy="76" r="1.8"/><circle cx="1220" cy="40" r="2.2"/></g>
-        <circle cx="180" cy="86" r="30" fill="#ffefc0"/><circle cx="170" cy="78" r="6" fill="#e8d49a"/>
+        <g fill="#ffe9a8"><circle cx="120" cy="140" r="2.2"/><circle cx="300" cy="168" r="1.8"/><circle cx="520" cy="135" r="2.4"/>
+        <circle cx="700" cy="160" r="1.8"/><circle cx="880" cy="138" r="2.2"/><circle cx="1080" cy="165" r="1.8"/><circle cx="1220" cy="135" r="2.2"/></g>
+        <circle cx="180" cy="150" r="30" fill="#ffefc0"/><circle cx="170" cy="142" r="6" fill="#e8d49a"/>
         <!-- trees -->
         <g fill="#0d2f22">
           <path d="M0 380 Q60 240 120 380 Z"/><path d="M60 380 Q140 200 220 380 Z"/>
@@ -372,6 +378,7 @@
           <circle cx="520" cy="350" r="3" class="fly"/><circle cx="1120" cy="330" r="4" class="fly"/>
         </g>
         <ellipse cx="640" cy="545" rx="620" ry="16" fill="#000" opacity=".3"/>
+        </g><!-- /scene-art -->
       </svg>
     </section>
 

@@ -12,12 +12,12 @@ export const HOTSPOTS = {
     { id: 'counterDrawer', label: 'Laci Meja', x: 1165, y: 476, act: 'examine', key: 'counterDrawer' },
   ],
   storage: [
-    { id: 'sacks', label: 'Karung Biji Kopi', x: 195, y: 500, act: 'examine', key: 'sacks' },
+    { id: 'sacks', label: 'Karung Biji Kopi', x: 195, y: 470, act: 'examine', key: 'sacks' },
     { id: 'shelf', label: 'Rak Toples', x: 270, y: 155, act: 'examine', key: 'shelf' },
     { id: 'blend', label: 'Toples Kopi Senja', x: 540, y: 290, act: 'blend' },
     { id: 'drawer', label: 'Laci Tua', x: 880, y: 380, act: 'drawer' },
     { id: 'keyhook', label: 'Gantungan Kunci', x: 1060, y: 210, act: 'examine', key: 'keyhook' },
-    { id: 'lanternStore', label: 'Lampion Gudang', x: 1220, y: 115, act: 'examine', key: 'lantern' },
+    { id: 'lanternStore', label: 'Lampion Gudang', x: 1220, y: 130, act: 'examine', key: 'lantern' },
   ],
   garden: [
     { id: 'lantern1', label: 'Lampion 1', x: 300, y: 222, act: 'lantern', lantern: 1 },
@@ -33,6 +33,7 @@ export const SCENE_NAMES = { stall: 'Warung', storage: 'Gudang', garden: 'Taman'
 // Build the clickable hotspot markers inside a scene's <svg>.
 export function renderHotspots(sceneId, svgEl, onClick) {
   const NS = 'http://www.w3.org/2000/svg';
+  const art = svgEl.querySelector('.scene-art') || svgEl;
   const layer = document.createElementNS(NS, 'g');
   layer.setAttribute('class', 'svg-hotspots');
   for (const hs of HOTSPOTS[sceneId]) {
@@ -65,7 +66,7 @@ export function renderHotspots(sceneId, svgEl, onClick) {
     });
     layer.appendChild(g);
   }
-  svgEl.appendChild(layer);
+  art.appendChild(layer);
   return layer;
 }
 
